@@ -1,0 +1,91 @@
+---
+title: "Deploying to Vercel and GitHub Pages"
+description: "How to deploy the Juan Rojas portfolio to production using Vercel (recommended) or GitHub Pages with the built-in gh-pages script."
+keywords: ["deploy", "vercel", "github pages", "gh-pages", "production", "build", "hosting"]
+---
+
+The portfolio is a standard Create React App project and can be deployed to any static hosting provider. Two options are documented here: Vercel (zero-config, recommended) and GitHub Pages (built into the project via the `gh-pages` package).
+
+The live site is deployed at [https://juanrojas.vercel.app](https://juanrojas.vercel.app).
+
+<Tabs>
+  <Tab title="Vercel">
+    Vercel automatically detects Create React App projects and configures the build settings for you.
+
+    <Steps>
+      <Step title="Import the repository">
+        Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub, and select the `juan-rojas-portafolio-web` repository.
+      </Step>
+
+      <Step title="Confirm build settings">
+        Vercel will pre-fill the following settings. Verify they are correct before deploying:
+
+        | Setting | Value |
+        |---|---|
+        | Framework Preset | Create React App |
+        | Build Command | `npm run build` |
+        | Output Directory | `build` |
+        | Install Command | `npm install` |
+      </Step>
+
+      <Step title="Add environment variables">
+        If you are using the contact form, add your EmailJS credentials under **Settings → Environment Variables**:
+
+        ```
+        REACT_APP_EMAILJS_SERVICE_ID
+        REACT_APP_EMAILJS_TEMPLATE_ID
+        REACT_APP_EMAILJS_PUBLIC_KEY
+        ```
+      </Step>
+
+      <Step title="Deploy">
+        Click **Deploy**. Vercel will build the project and provide a live URL. Every subsequent push to the `main` branch will trigger an automatic redeployment.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="GitHub Pages">
+    The project already includes `gh-pages` as a dependency and a `deploy` script in `package.json`.
+
+    <Steps>
+      <Step title="Set the homepage field in package.json">
+        GitHub Pages serves the site from a subpath (`https://<username>.github.io/<repo-name>/`). Open `package.json` and add or confirm the `homepage` field:
+
+        ```json
+        {
+          "homepage": "https://JuanRojasDev.github.io/juan-rojas-portafolio-web",
+          ...
+        }
+        ```
+
+        This tells Create React App to use the correct base path for all asset URLs in the production build.
+
+        <Note>
+          If you are deploying to a custom domain or a root-level GitHub Pages site (`https://<username>.github.io/`), set `"homepage": "/"` instead.
+        </Note>
+      </Step>
+
+      <Step title="Run the deploy script">
+        The `predeploy` script runs `npm run build` automatically before publishing. A single command handles both steps:
+
+        ```bash
+        npm run deploy
+        ```
+
+        This builds the app into the `build/` directory, then pushes its contents to the `gh-pages` branch of the repository.
+      </Step>
+
+      <Step title="Enable GitHub Pages in repository settings">
+        In your GitHub repository, go to **Settings → Pages** and set the source branch to `gh-pages` and the directory to `/ (root)`. The site will be live at the URL you set in `homepage`.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Client-side routing with `react-router-dom` requires additional configuration on GitHub Pages (a custom `404.html` redirect). If you experience blank pages on direct URL access, consider using Vercel instead.
+    </Warning>
+  </Tab>
+</Tabs>
+
+## Build output
+
+Both deployment methods use the same production build. Running `npm run build` produces an optimized static bundle in `build/` with minified JavaScript, CSS, and hashed filenames for cache-busting.

@@ -1,0 +1,77 @@
+{
+  "projectType": "frontend",
+  "projectName": "Juan Rojas — Portfolio",
+  "projectDescription": "A React-based personal portfolio website for Juan Andres Rojas, a Full-Stack, Mobile, and AI developer, showcasing his skills, work experience, projects, and education.",
+  "theme": "willow",
+  "primaryColor": "#2862f7",
+  "lightColor": "#a334f8",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Portfolio",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["introduction", "about"]
+          },
+          {
+            "group": "Skills & Tech Stack",
+            "pages": ["skills/technical-skills", "skills/frameworks-and-tools"]
+          },
+          {
+            "group": "Experience & Education",
+            "pages": ["career/work-experience", "career/education"]
+          },
+          {
+            "group": "Projects",
+            "pages": ["projects/overview", "projects/web-apps", "projects/mobile-apps", "projects/machine-learning"]
+          },
+          {
+            "group": "Contact",
+            "pages": ["contact"]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["dev/installation", "dev/project-structure"]
+          },
+          {
+            "group": "Customization",
+            "pages": ["dev/adding-projects", "dev/theming-and-styles"]
+          },
+          {
+            "group": "Deployment",
+            "pages": ["dev/deployment"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive hero section with 3D animated star canvas (Three.js)",
+    "Animated typewriter effect cycling through developer roles",
+    "Responsive skills and frameworks grid with tech stack icons",
+    "Vertical timeline for work experience and education",
+    "Project showcase with modal detail view and category filtering",
+    "EmailJS-powered contact form",
+    "i18n multi-language support (English/Spanish)",
+    "Framer Motion page and section animations",
+    "Dark theme with gradient backgrounds",
+    "GitHub Pages and Vercel deployment support"
+  ],
+  "publicApiSurface": [
+    "Bio — personal info, social links, resume URLs (src/data/constants.js)",
+    "skills[] — technical and soft skill categories (src/data/constants.js)",
+    "frameworks[] — categorized tech stack (languages, frontend, backend, databases, mobile, AI, devops, tools) (src/data/constants.js)",
+    "experiences[] — work history with role, company, date, description, skills (src/data/constants.js)",
+    "projects[] — project cards with title, tags, category, github, webapp links (src/data/constants.js)",
+    "education[] — academic background with school, degree, grade, description (src/data/constants.js)",
+    "darkTheme — styled-components theme object (src/utils/Themes.js)",
+    "translations — i18n keys for EN/ES (src/data/translations.js)"
+  ]
+}

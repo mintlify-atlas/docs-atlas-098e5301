@@ -1,0 +1,38 @@
+---
+title: "Brain Tumor Detection — ML Project"
+description: "A deep learning web application that detects brain tumors from medical MRI images with 99.2% accuracy using TensorFlow, Keras, VGG16, and a React front-end."
+keywords: ["machine learning", "brain tumor detection", "TensorFlow", "Keras", "VGG16", "deep learning", "Juan Rojas"]
+---
+
+This project applies deep learning to a high-stakes medical imaging problem: the automatic detection of brain tumors from MRI scans. By combining rigorous dataset preprocessing, transfer learning with VGG16, and a React-based user interface, the system delivers a practical tool that bridges the gap between model training and clinical usability.
+
+## Project overview
+
+**Date:** January 2023 – March 2023
+
+The Brain Tumor Detection application was built end-to-end — from dataset preparation to a deployed web interface. The workflow covered dataset augmentation to improve generalization, model training using the VGG16 convolutional architecture, a Python API serving model predictions, and a React front-end for user interaction.
+
+<Note>
+  The model achieved **99.2% accuracy** in detecting brain tumors from medical MRI images.
+</Note>
+
+## Dataset augmentation and model training
+
+The training dataset was preprocessed and augmented to reduce overfitting and improve accuracy on unseen images. Augmentation techniques expanded the effective size of the training set, allowing the model to generalize better to real-world MRI variations.
+
+Transfer learning was applied using the **VGG16** architecture pretrained on ImageNet. Fine-tuning the final layers on the medical imaging dataset allowed the model to leverage deep visual feature extraction while adapting to the specific classification task. The trained model weights were serialized using **Pickle** for efficient loading at inference time.
+
+## Tech stack
+
+| Component | Technology |
+|---|---|
+| Model architecture | VGG16 (transfer learning) |
+| Deep learning framework | TensorFlow, Keras |
+| Model serialization | Pickle |
+| Backend API | Python |
+| Front-end interface | React |
+
+## Links
+
+- [GitHub repository](https://github.com/JuanRojasDev/Brain-Tumor-Detection/tree/main)
+- [Live app](https://brain-tumor.netlify.app/)
